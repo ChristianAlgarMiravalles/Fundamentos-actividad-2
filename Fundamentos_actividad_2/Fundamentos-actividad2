@@ -1,0 +1,179 @@
+#include <stdio.h>
+
+// Declaracion de funciones
+void mostrarMenu();
+void crearTablero(char tablero[12][12]);
+void colocarBarco(char tablero[12][12], int fila, int columna, int longitud, char orientacion);
+void colocarBarcos(char tablero[12][12], int jugador);
+void mostrarTablero(char tablero[12][12]);
+void jugar();
+
+int main() {
+
+    int opcion;
+
+    do {
+        mostrarMenu();
+
+        printf("Selecciona una opcion: ");
+        scanf("%d", &opcion);
+
+        switch (opcion) {
+
+            case 1:
+                jugar();
+                break;
+
+            case 2:
+                printf("\nMejores puntuaciones (proximamente).\n");
+                break;
+
+            case 3:
+                printf("\nSaliendo del juego...\n");
+                break;
+
+            default:
+                printf("\nOpcion no valida. Intentalo de nuevo.\n");
+        }
+
+    } while (opcion != 3);
+
+    return 0;
+}
+
+
+// Funcion para mostrar el menu
+void mostrarMenu() {
+
+    printf("\n============================\n");
+    printf("       HUNDIR LA FLOTA\n");
+    printf("============================\n");
+    printf("1. Jugar\n");
+    printf("2. Mejores puntuaciones\n");
+    printf("3. Salir\n");
+    printf("============================\n");
+
+}
+
+
+// Funcion para crear y rellenar el tablero
+void crearTablero(char tablero[12][12]) {
+
+    for (int i = 0; i < 12; i++) {
+
+        for (int j = 0; j < 12; j++) {
+
+            tablero[i][j] = '~';
+
+        }
+
+    }
+
+}
+
+
+// Funcion para colocar un barco
+void colocarBarco(char tablero[12][12], int fila, int columna, int longitud, char orientacion) {
+
+    for (int i = 0; i < longitud; i++) {
+
+        if (orientacion == 'H') {
+            tablero[fila][columna + i] = 'B';
+        }
+        else {
+            tablero[fila + i][columna] = 'B';
+        }
+
+    }
+
+}
+
+
+// Funcion para colocar todos los barcos
+void colocarBarcos(char tablero[12][12], int jugador) {
+
+    if (jugador == 1) {
+
+        // Portaviones (4 posiciones)
+        colocarBarco(tablero, 0, 0, 4, 'H');
+
+        // Cruceros (3 posiciones cada uno)
+        colocarBarco(tablero, 2, 1, 3, 'H');
+        colocarBarco(tablero, 4, 5, 3, 'H');
+
+        // Patrulleros (2 posiciones cada uno)
+        colocarBarco(tablero, 6, 0, 2, 'H');
+        colocarBarco(tablero, 8, 4, 2, 'H');
+        colocarBarco(tablero, 10, 8, 2, 'H');
+
+    }
+
+    else {
+
+        // Portaviones (4 posiciones)
+        colocarBarco(tablero, 1, 6, 4, 'H');
+
+        // Cruceros (3 posiciones cada uno)
+        colocarBarco(tablero, 3, 0, 3, 'H');
+        colocarBarco(tablero, 5, 7, 3, 'H');
+
+        // Patrulleros (2 posiciones cada uno)
+        colocarBarco(tablero, 7, 2, 2, 'H');
+        colocarBarco(tablero, 9, 5, 2, 'H');
+        colocarBarco(tablero, 11, 0, 2, 'H');
+
+    }
+
+}
+
+
+// Funcion para mostrar el tablero
+void mostrarTablero(char tablero[12][12]) {
+
+    printf("   ");
+
+    // Mostrar numeros de las columnas
+    for (int j = 0; j < 12; j++) {
+        printf("%2d ", j + 1);
+    }
+
+    printf("\n");
+
+    // Mostrar filas y casillas
+    for (int i = 0; i < 12; i++) {
+
+        printf("%2d ", i + 1);
+
+        for (int j = 0; j < 12; j++) {
+            printf(" %c ", tablero[i][j]);
+        }
+
+        printf("\n");
+
+    }
+
+}
+
+
+// Funcion que coordina la creacion de la partida
+void jugar() {
+
+    char tableroJugador1[12][12];
+    char tableroJugador2[12][12];
+
+    // Crear los dos tableros
+    crearTablero(tableroJugador1);
+    crearTablero(tableroJugador2);
+
+    // Colocar los barcos de cada jugador
+    colocarBarcos(tableroJugador1, 1);
+    colocarBarcos(tableroJugador2, 2);
+
+    // Mostrar los tableros
+    printf("\n========== JUGADOR 1 ==========\n");
+    mostrarTablero(tableroJugador1);
+
+    printf("\n========== JUGADOR 2 ==========\n");
+    mostrarTablero(tableroJugador2);
+
+}
